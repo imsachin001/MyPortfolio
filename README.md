@@ -1,17 +1,53 @@
-# My Portfolio
+# Sachin Jangid | Portfolio
 
-A modern portfolio starter with a React + TypeScript client, Node.js + TypeScript server, MongoDB wiring, Framer Motion animations, and React Three Fiber 3D support.
+Personal portfolio for Sachin Jangid, a Computer Science undergraduate at IIIT Trichy building full-stack AI applications, backend systems, and scalable software with a focus on system design and performance.
+
+The portfolio presents two featured engineering case studies centered on asynchronous processing, background workers, caching, AI pipelines, and database optimization.
+
+## Featured Projects
+
+### AI-Integrated Resume Analyzer
+
+An AI-powered resume analysis platform using BullMQ, Redis-backed workers, Gemini, and MongoDB to provide ATS scores, skill gaps, and actionable recommendations. Asynchronous processing reduced perceived API latency from up to 80 seconds to approximately 1.2 seconds, while Redis cache hits return in approximately 2ms.
+
+- [Live Demo](https://cvlyze-app.vercel.app/)
+- [GitHub Repository](https://github.com/imsachin001/ResumeAnalyser)
+
+### ChronoSync | AI Task Scheduler
+
+An AI-assisted task scheduler combining a deterministic priority engine with Gemini contextual enhancement, BullMQ workers, Redis, and optimized MongoDB queries. Five strategic indexes reduced query latency from 107ms to 47ms and documents examined from 100,000 to 20,000.
+
+- [Live Demo](https://deployed-chronosync.vercel.app/)
+- [GitHub Repository](https://github.com/imsachin001/ChronoSync)
+
+## Technology Focus
+
+- **Frontend:** React, TypeScript, HTML/CSS
+- **Backend:** Node.js, Express.js, REST APIs
+- **AI:** Gemini API, LLM integration
+- **Distributed systems:** BullMQ, job queues, background workers, Redis, caching, asynchronous processing
+- **Databases:** MongoDB, MySQL
+- **DevOps:** Docker, Git, GitHub, Vercel, Render
 
 ## Structure
 
-- `client` - Vite React app
-- `server` - Express API with MongoDB connection plumbing
+- `client` - Vite React and TypeScript portfolio application
+- `server` - Express and TypeScript server with MongoDB connection plumbing
 
 ## Setup
 
-1. Install dependencies at the workspace root.
-2. Copy `.env.example` to `.env` and update the values.
-3. Start the client and server with the root dev script.
+1. Install dependencies at the workspace root:
+
+	```bash
+	npm install
+	```
+
+2. Copy `.env.example` to `.env` and update the values required by the server.
+3. Start the client and server together:
+
+	```bash
+	npm run dev
+	```
 
 ## Scripts
 

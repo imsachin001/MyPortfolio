@@ -61,44 +61,44 @@ type ProjectDetail = {
    PROJECT DATA
 ═══════════════════════════════════════════════════════════════════════════ */
 
-const PROJECT_DATA: ProjectDetail[] = [
+const PROJECT_DATA = ([
   /* ── PROJECT 1: AI Resume Analyzer ───────────────────────────────────── */
   {
     route: "/project1",
-    eyebrow: "Case Study · AI-Powered Resume Evaluation",
-    titleLine1: "AI Resume",
+    eyebrow: "Case Study · AI-Integrated Resume Analyzer",
+    titleLine1: "AI-Integrated Resume",
     titleLine2: "Analyzer",
     heroSubtitle:
-      "An AI-powered resume evaluation platform that analyzes resumes, matches them against job descriptions, generates ATS scores, and provides actionable improvement suggestions.",
-    heroTags: ["React", "Node.js", "Express", "MongoDB", "Gemini AI"],
-    githubUrl: "https://github.com",
-    liveUrl: "#",
+      "An AI-powered resume analysis platform built around asynchronous processing, intelligent caching, and automated ATS evaluation.",
+    heroTags: ["React", "Node.js", "Express", "MongoDB", "Redis", "BullMQ", "Gemini"],
+    githubUrl: "https://github.com/imsachin001/ResumeAnalyser",
+    liveUrl: "https://cvlyze-app.vercel.app/",
 
-    cardEyebrow: "AI-Powered Resume Evaluation",
+    cardEyebrow: "AI-Integrated Resume Analyzer",
     cardSummary:
-      "AI-powered resume evaluation platform that analyzes resumes, calculates ATS scores, and generates personalized improvement suggestions.",
-    cardTags: ["React", "Node.js", "MongoDB", "Gemini AI"],
+      "An AI-powered resume analysis platform redesigned around asynchronous job processing, Redis caching, and background workers — reducing perceived API latency from up to 80s to approximately 1.2s.",
+    cardTags: ["React", "Node.js", "MongoDB", "Redis", "BullMQ"],
 
     idea:
       "The idea came after spending hours tweaking my own resume with no clear direction. I realized the problem wasn't just about writing well — it was about understanding what Applicant Tracking Systems actually look for. I wanted to build the tool I wished existed: one that gives honest, role-specific, AI-powered feedback in seconds rather than generic tips behind a paywall.",
 
     myRole:
-      "I designed, developed, tested, and deployed every layer of this application end-to-end — from the React UI and Express REST API to the PDF parsing pipeline, Gemini AI integration, MongoDB schema design, Clerk authentication setup, and full deployment on Vercel and Render.",
+      "I designed and developed the application end-to-end, including the React UI, Express API, BullMQ queue, Redis workers and cache, Gemini pipeline, MongoDB persistence, and job-state tracking.",
 
     overview:
-      "Instead of writing resumes blindly and hoping for callbacks, I wanted to build a platform that provides intelligent resume feedback in seconds. The application combines ATS scoring, AI analysis, and keyword matching to help candidates improve their resumes before applying for jobs.",
+      "Resume Analyzer is a full-stack AI application that analyzes resumes against job requirements and provides ATS scores, skill gaps, and actionable improvement suggestions. The system evolved from synchronous AI processing into an asynchronous job pipeline using BullMQ, Redis, and background workers, allowing the API to respond immediately while analysis continues in the background.",
 
-    problemHeading: "Recruiters spend only a few seconds reviewing resumes.",
+    problemHeading: "Long-running AI analysis should not block an HTTP request.",
     problemBody:
-      "Many great candidates get rejected simply because their resumes aren't ATS-optimised. Existing resume checkers either give generic advice, provide inaccurate ATS scores, or hide everything behind a paid subscription. I wanted to create an intelligent, accessible alternative.",
-    problemPills: ["Generic advice", "Inaccurate ATS scores", "Paywalled insights"],
+      "Document parsing and multiple LLM requests can take tens of seconds. Keeping the client waiting ties up server resources and makes the application feel unresponsive, so expensive AI processing needed to run independently from the original request.",
+    problemPills: ["50–80s synchronous requests", "Expensive LLM calls", "Worker failure recovery"],
 
-    solutionHeading: "A complete full-stack AI pipeline from upload to analysis.",
+    solutionHeading: "An asynchronous pipeline from upload to durable analysis results.",
     solutionSteps: [
       { step: "01", title: "Upload Resume", desc: "PDF parsing extracts structured text from any resume template." },
       { step: "02", title: "Add Job Description", desc: "Optional JD input enables targeted, role-specific ATS scoring." },
-      { step: "03", title: "AI Analysis", desc: "Gemini evaluates content, tone, keywords, and section gaps." },
-      { step: "04", title: "Receive Feedback", desc: "Section-wise suggestions and a detailed ATS score instantly." },
+      { step: "03", title: "Create Job", desc: "The API returns 202 Accepted with a job identifier immediately." },
+      { step: "04", title: "Process & Retrieve", desc: "BullMQ workers run Gemini analysis, persist the result, and expose job status to the client." },
     ],
 
     techStack: [
@@ -106,31 +106,32 @@ const PROJECT_DATA: ProjectDetail[] = [
       { name: "Node.js",    icon: "⬡",  desc: "Runtime" },
       { name: "Express",    icon: "⚡",  desc: "API Server" },
       { name: "MongoDB",    icon: "🍃", desc: "Database" },
-      { name: "Clerk",      icon: "🔐", desc: "Auth" },
-      { name: "Gemini API", icon: "✦",  desc: "AI Engine" },
-      { name: "Vercel",     icon: "▲",  desc: "Frontend Host" },
-      { name: "Render",     icon: "☁",  desc: "Backend Host" },
+      { name: "Redis",      icon: "◈",   desc: "Queue & Cache" },
+      { name: "BullMQ",     icon: "↻",   desc: "Job Queue" },
+      { name: "Gemini API", icon: "✦",   desc: "AI Engine" },
+      { name: "Vercel",     icon: "▲",   desc: "Frontend Host" },
     ],
 
     archSteps: [
       { label: "User",               icon: "👤" },
       { label: "React Frontend",     icon: "⚛" },
       { label: "Express API",        icon: "⚡" },
-      { label: "PDF Parser",         icon: "📄" },
+      { label: "Create Job",         icon: "#" },
+      { label: "BullMQ + Redis",     icon: "↻" },
+      { label: "Background Worker",  icon: "⚙" },
       { label: "Gemini AI",          icon: "✦" },
       { label: "MongoDB",            icon: "🍃" },
-      { label: "Analysis Dashboard", icon: "📊" },
+      { label: "Job Result",         icon: "✓" },
     ],
 
     features: [
-      "Secure Authentication using Clerk",
       "Resume Upload & PDF Parsing",
-      "AI Analysis using Gemini",
+      "Asynchronous Gemini Analysis",
+      "Redis-backed BullMQ Workers",
+      "Retry, Fallback & Job Recovery",
+      "SHA-256 Redis Response Caching",
       "ATS Compatibility Scoring",
-      "Keyword Gap Detection",
-      "Section-wise Feedback",
-      "Resume History Tracking",
-      "Interactive Dashboard",
+      "Skill Gaps and Ranked Rewrites",
     ],
 
     challenges: [
@@ -158,10 +159,10 @@ const PROJECT_DATA: ProjectDetail[] = [
     ],
 
     results: [
-      { value: "50–55s",  label: "Average Analysis Time" },
-      { value: "100%",    label: "Automated ATS Evaluation" },
-      { value: "∞",       label: "Resume History Stored" },
-      { value: "256-bit", label: "Secure Authentication" },
+      { value: "50–80s → 1.2s", label: "Perceived API Latency" },
+      { value: "77s → 25s",     label: "Parallel AI Processing" },
+      { value: "≈ 2ms",         label: "Redis Cache Hit" },
+      { value: "202",           label: "Immediate Job Response" },
     ],
 
     gallery: [
@@ -172,11 +173,12 @@ const PROJECT_DATA: ProjectDetail[] = [
     ],
 
     technicalHighlights: [
-      "Gemini AI integration via streaming API for real-time resume feedback",
-      "Custom ATS scoring engine with weighted modules for resume quality, JD match, keyword gaps, and action verbs",
-      "PDF text extraction with multi-layer normalization before AI processing",
-      "Clerk authentication with JWT-protected Express routes",
-      "Persistent resume history stored per-user in MongoDB with full analysis snapshots",
+      "BullMQ and Redis-backed workers move expensive Gemini processing outside the request-response cycle",
+      "Concurrent Gemini modules reduce AI processing time from approximately 77 seconds to 25 seconds",
+      "SHA-256 input keys allow identical analyses to return from Redis in approximately 2ms",
+      "A lightweight fallback model improves resilience during AI failures",
+      "Retry and job-state tracking support worker recovery and restarts",
+      "ATS pipeline combines parsing, keyword analysis, and ranked score, skill-gap, and rewrite modules",
     ],
 
     learned: [
@@ -191,54 +193,54 @@ const PROJECT_DATA: ProjectDetail[] = [
     ],
 
     lessonsLearned:
-      "I'd invest more time upfront in designing the ATS scoring algorithm rather than iterating post-launch. I'd also add a proper testing suite from the beginning — unit tests for the scoring logic and integration tests for the AI pipeline would have saved significant debugging time. In a future version, I'd separate the AI analysis into a queue-based worker to handle load more gracefully.",
+      "The biggest lesson from this project was that making an AI feature work is only the first step. Moving expensive processing into background workers forced me to think about job durability, retries, caching, failure recovery, and API responsiveness. I also learned that performance improvements often come from changing the architecture rather than simply optimizing individual functions.",
 
     nextSteps: [
-      "Reduce AI response time with streaming output and caching",
-      "Add support for multiple resume versions with diff comparison",
+      "Add streaming AI responses for progressive results",
+      "Support multiple resume versions with side-by-side comparison",
       "Improve ATS scoring with industry-specific keyword databases",
-      "Integrate LinkedIn profile import for resume auto-population",
-      "Add a cover letter generator powered by the same Gemini pipeline",
+      "Add cover-letter generation using the existing AI pipeline",
+      "Add richer monitoring for queue depth, failures, and worker performance",
     ],
   },
 
   /* ── PROJECT 2: ChronoSync ────────────────────────────────────────────── */
   {
     route: "/project2",
-    eyebrow: "Case Study · Intelligent Productivity Platform",
+    eyebrow: "Case Study · AI Task Scheduler",
     titleLine1: "ChronoSync",
-    titleLine2: "",
+    titleLine2: "AI Task Scheduler",
     heroSubtitle:
-      "AI-powered productivity platform that intelligently schedules tasks, manages notes, and visualizes productivity analytics.",
-    heroTags: ["React", "Node.js", "MongoDB", "Gemini"],
-    githubUrl: "https://github.com",
-    liveUrl: "#",
+      "An AI-assisted task scheduling system combining deterministic priority algorithms, contextual LLM enhancement, asynchronous processing, and optimized MongoDB queries.",
+    heroTags: ["React", "Node.js", "MongoDB", "Redis", "BullMQ", "Gemini"],
+    githubUrl: "https://github.com/imsachin001/ChronoSync",
+    liveUrl: "https://deployed-chronosync.vercel.app/",
 
-    cardEyebrow: "Intelligent Productivity Platform",
+    cardEyebrow: "AI-Assisted Task Scheduling",
     cardSummary:
-      "An intelligent productivity platform that schedules tasks using AI, manages notes, and visualizes weekly productivity analytics.",
-    cardTags: ["React", "Express", "MongoDB", "Gemini"],
+      "An AI-assisted task scheduler combining deterministic priority algorithms, background workers, and optimized MongoDB queries — cutting query latency by 56.1%.",
+    cardTags: ["React", "Node.js", "MongoDB", "Redis", "BullMQ"],
 
     idea:
       "During a particularly overwhelming semester, I noticed I was spending more time deciding what to work on than actually working. Traditional to-do apps just stored tasks — they never told me what to tackle first. I wanted to build a planner that actively helps organize the day using AI priority scoring, not just passive list management.",
 
     myRole:
-      "I designed, developed, tested, and deployed ChronoSync end-to-end as a solo project — covering the React frontend, Express API, MongoDB schema, Gemini AI scheduling integration, analytics dashboard, CRUD operations, and authentication system.",
+      "I designed and developed ChronoSync end-to-end, covering the React frontend, Express API, deterministic scheduling engine, Gemini enhancement layer, BullMQ workers, Redis state, MongoDB indexes, and analytics dashboard.",
 
     overview:
-      "ChronoSync helps users organize their day by automatically prioritizing tasks using AI while also providing a lightweight notes manager and weekly productivity insights. The platform evaluates urgency, deadlines, and importance to generate an optimized execution order for the day.",
+      "ChronoSync is a productivity platform that determines which tasks should be completed first. It combines deterministic priority scoring with Gemini-based contextual reasoning, while remaining functional when the LLM is slow or unavailable.",
 
-    problemHeading: "People waste time deciding what task to tackle next.",
+    problemHeading: "Reliable prioritization needs more than an LLM.",
     problemBody:
-      "Traditional to-do apps simply store tasks without helping users prioritize. People often don't know which tasks are truly urgent, important, or time-sensitive — leading to decision fatigue and poor planning. I wanted an assistant that actively helps plan the day, not just record it.",
-    problemPills: ["Decision fatigue", "No smart prioritization", "No productivity insights"],
+      "Basic task managers leave prioritization to the user, while AI-only scheduling can be unpredictable, slow, or unavailable. The challenge was to combine a dependable algorithmic baseline with contextual intelligence and scalable processing.",
+    problemPills: ["Decision fatigue", "Unpredictable LLM output", "Slow AI requests"],
 
-    solutionHeading: "An AI scheduler that evaluates urgency, priority, and deadlines.",
+    solutionHeading: "A hybrid scheduler with a deterministic baseline and AI enhancement.",
     solutionSteps: [
       { step: "01", title: "Add Tasks",        desc: "Users input tasks with deadlines, priority levels, and tags." },
-      { step: "02", title: "AI Scheduling",    desc: "Gemini evaluates urgency, importance, and deadline to generate an optimized execution order." },
-      { step: "03", title: "Notes Manager",    desc: "Integrated lightweight notes system for capturing ideas alongside tasks." },
-      { step: "04", title: "Analytics",        desc: "Weekly dashboard tracks completed, pending, and overdue tasks with visual charts." },
+      { step: "02", title: "Priority Engine",  desc: "Deadline, urgency, importance, and effort produce a reliable deterministic ordering." },
+      { step: "03", title: "AI Enhancement",   desc: "Gemini adds contextual reasoning through a BullMQ and Redis-backed worker." },
+      { step: "04", title: "Fallback & Track", desc: "The deterministic schedule remains valid if the AI job fails, while analytics queries stay indexed." },
     ],
 
     techStack: [
@@ -246,30 +248,31 @@ const PROJECT_DATA: ProjectDetail[] = [
       { name: "Node.js",  icon: "⬡",  desc: "Runtime" },
       { name: "Express",  icon: "⚡",  desc: "API Server" },
       { name: "MongoDB",  icon: "🍃", desc: "Database" },
-      { name: "Gemini",   icon: "✦",  desc: "AI Scheduler" },
+      { name: "Redis",    icon: "◈",  desc: "Queue & State" },
+      { name: "BullMQ",   icon: "↻",  desc: "Job Queue" },
+      { name: "Gemini",   icon: "✦",  desc: "AI Enhancement" },
       { name: "Chart.js", icon: "📈", desc: "Analytics" },
-      { name: "JWT",      icon: "🔐", desc: "Auth" },
-      { name: "Render",   icon: "☁",  desc: "Deployment" },
     ],
 
     archSteps: [
       { label: "User",             icon: "👤" },
       { label: "React Frontend",   icon: "⚛" },
       { label: "Express API",      icon: "⚡" },
+      { label: "BullMQ Queue",     icon: "↻" },
+      { label: "Redis Worker",     icon: "◈" },
+      { label: "Priority Engine",  icon: "#" },
       { label: "Gemini AI",        icon: "✦" },
       { label: "MongoDB",          icon: "🍃" },
-      { label: "Analytics Engine", icon: "📈" },
-      { label: "Dashboard",        icon: "📊" },
     ],
 
     features: [
-      "AI Task Prioritization via Gemini",
-      "Optimized Daily Schedule Generation",
-      "Notes Manager with CRUD",
+      "Deterministic Priority Scoring",
+      "Contextual Gemini Enhancement",
+      "BullMQ Worker Processing",
+      "LLM Failure Fallback",
+      "Five Strategic MongoDB Indexes",
       "Weekly Analytics Dashboard",
       "Completed / Pending / Overdue Tracking",
-      "JWT Authentication",
-      "Responsive Design",
       "Persistent Data via MongoDB",
     ],
 
@@ -279,29 +282,29 @@ const PROJECT_DATA: ProjectDetail[] = [
         problem:
           "Scheduling wasn't as simple as sorting by deadline. Different tasks needed different weight for urgency, importance, and time sensitivity — a naive sort produced unhelpful schedules.",
         solution:
-          "I experimented with multiple priority formulas, eventually settling on a weighted composite score incorporating deadline proximity, user-defined priority, and Gemini's semantic assessment of task importance.",
+          "I implemented a deterministic priority engine using deadline proximity, urgency, user-defined importance, and task effort, then added Gemini as a contextual enhancement rather than the source of truth.",
       },
       {
         title: "AI Response Consistency",
         problem:
           "Gemini's scheduling output was sometimes inconsistent in format, making it hard to parse reliably into structured task orders.",
         solution:
-          "I introduced a structured prompt template that instructs Gemini to return responses in a fixed JSON schema, with a fallback parser to handle edge cases gracefully.",
+          "I separated the deterministic schedule from the AI enhancement so the system can keep producing a valid task order when Gemini output is slow or unavailable.",
       },
       {
         title: "Analytics Accuracy",
         problem:
-          "Tracking productivity across time zones and partial completions produced misleading dashboard numbers.",
+          "Repeated task and analytics queries became increasingly expensive as the dataset grew.",
         solution:
-          "I normalised all timestamps to UTC on the backend and introduced task completion timestamps, enabling precise daily and weekly breakdowns in the analytics engine.",
+          "I analyzed production query patterns and introduced five strategic MongoDB indexes across 17+ task and analytics queries, reducing both latency and documents examined.",
       },
     ],
 
     results: [
-      { value: "↓60%",  label: "Planning Time Reduced" },
-      { value: "3-in-1", label: "Tasks, Notes & Analytics" },
-      { value: "1 sem",  label: "Used Personally" },
-      { value: "Real-time", label: "AI Schedule Generation" },
+      { value: "107ms → 47ms", label: "Query Latency" },
+      { value: "56.1%",        label: "Latency Reduction" },
+      { value: "100k → 20k",   label: "Documents Examined" },
+      { value: "80%",          label: "Scan Reduction" },
     ],
 
     gallery: [
@@ -314,11 +317,11 @@ const PROJECT_DATA: ProjectDetail[] = [
     ],
 
     technicalHighlights: [
-      "Gemini AI integration with structured JSON prompt templates for deterministic scheduling output",
-      "Composite priority scoring algorithm weighting deadline proximity, user priority, and AI importance assessment",
-      "Chart.js weekly analytics dashboard with real-time data aggregation",
-      "JWT-protected Express routes with role-aware middleware",
-      "MongoDB aggregation pipelines for productivity metric computation",
+      "Hybrid scheduling engine combines deadline, urgency, importance, and effort with contextual Gemini reasoning",
+      "BullMQ and Redis-backed workers decouple long-running AI scheduling from the API and retry failed jobs",
+      "Deterministic ordering remains available as a valid fallback when Gemini is unavailable",
+      "Five strategic MongoDB indexes improve 17+ task and analytics query patterns",
+      "Query benchmarks reduced latency from 107ms to 47ms and documents examined from 100,000 to 20,000",
     ],
 
     learned: [
@@ -342,148 +345,8 @@ const PROJECT_DATA: ProjectDetail[] = [
       "Build a mobile app with push notifications for daily schedule reminders",
       "Improve AI scheduler with user feedback loop — learning personal work patterns over time",
     ],
-  },
-
-  /* ── PROJECT 3: Notes Manager ─────────────────────────────────────────── */
-  {
-    route: "/project3",
-    eyebrow: "Case Study · Containerized REST API & DevOps",
-    titleLine1: "Notes",
-    titleLine2: "Manager",
-    heroSubtitle:
-      "A RESTful Notes application built to learn Docker, containerization, and Kubernetes deployment — focused on real-world DevOps workflows.",
-    heroTags: ["Node.js", "Express", "Docker", "Kubernetes"],
-    githubUrl: "https://github.com",
-    liveUrl: "#",
-
-    cardEyebrow: "Containerized REST API",
-    cardSummary:
-      "A containerized REST API deployed using Docker and Kubernetes, demonstrating modern backend deployment workflows.",
-    cardTags: ["Node.js", "Docker", "Kubernetes"],
-
-    idea:
-      "After building several full-stack applications, I realized I had a gap in understanding how modern apps actually run in production. I'd heard about Docker and Kubernetes but never built with them. I chose a familiar domain — a notes API — to minimize complexity on the application side, and focused entirely on mastering the infrastructure layer from containerization through Kubernetes orchestration.",
-
-    myRole:
-      "I designed, developed, tested, and deployed the entire application end-to-end as a solo learning project — writing the Express REST API, authoring the Dockerfile and Kubernetes YAML manifests, building and pushing the Docker image, and deploying the containerized application on a local Kubernetes cluster using Minikube.",
-
-    overview:
-      "Rather than focusing on frontend features, this project was created to understand how modern backend applications are deployed using containers and Kubernetes. The Notes API is the vehicle — the real subject is containerization, orchestration, and the DevOps pipeline connecting code to a running, scalable service.",
-
-    problemHeading: "Deploying applications manually is fragile and inconsistent.",
-    problemBody:
-      "Manual deployment becomes increasingly difficult as systems grow. Without containerization, applications behave differently across development, staging, and production environments — leading to the classic 'works on my machine' problem. I wanted to understand how containerization solves this at the infrastructure level.",
-    problemPills: ["Environment inconsistency", "Manual deployment complexity", "No orchestration"],
-
-    solutionHeading: "Containerize the API and orchestrate it with Kubernetes.",
-    solutionSteps: [
-      { step: "01", title: "Build the API",    desc: "A clean RESTful Notes API with Express — create, read, update, delete notes." },
-      { step: "02", title: "Dockerize",        desc: "Author a Dockerfile to package the app into a portable, reproducible image." },
-      { step: "03", title: "Push Image",       desc: "Build and push the Docker image to a container registry." },
-      { step: "04", title: "Deploy on K8s",    desc: "Write Kubernetes manifests to deploy the app as a Pod, expose it via a ClusterIP Service, and manage it with a Deployment." },
-    ],
-
-    techStack: [
-      { name: "Node.js",     icon: "⬡",  desc: "Runtime" },
-      { name: "Express",     icon: "⚡",  desc: "REST API" },
-      { name: "Docker",      icon: "🐳", desc: "Containerization" },
-      { name: "Kubernetes",  icon: "☸",  desc: "Orchestration" },
-      { name: "Minikube",    icon: "🖥",  desc: "Local K8s Cluster" },
-      { name: "YAML",        icon: "📄", desc: "K8s Manifests" },
-      { name: "kubectl",     icon: "⌨",  desc: "CLI Tool" },
-      { name: "Docker Hub",  icon: "📦", desc: "Image Registry" },
-    ],
-
-    archSteps: [
-      { label: "Express App",         icon: "⚡" },
-      { label: "Docker Image",        icon: "🐳" },
-      { label: "Docker Container",    icon: "📦" },
-      { label: "Kubernetes Pod",      icon: "☸" },
-      { label: "ClusterIP Service",   icon: "🔗" },
-      { label: "Browser",             icon: "🌐" },
-    ],
-
-    features: [
-      "RESTful CRUD Notes API",
-      "Docker Image with Dockerfile",
-      "Kubernetes Deployment Manifest",
-      "ClusterIP Service Configuration",
-      "Pod Health Management",
-      "Container Registry Push",
-      "Minikube Local Cluster",
-      "YAML-driven Infrastructure",
-    ],
-
-    challenges: [
-      {
-        title: "Writing Kubernetes Manifests",
-        problem:
-          "Kubernetes YAML configuration is verbose and unforgiving — a single misconfigured field caused silent failures that were difficult to diagnose without deep knowledge of the K8s spec.",
-        solution:
-          "I worked through the official Kubernetes documentation systematically, validating each manifest with kubectl describe and kubectl logs to isolate and fix configuration errors step by step.",
-      },
-      {
-        title: "Pod-to-Service Networking",
-        problem:
-          "Understanding how Pods communicate through Services — and why ClusterIP doesn't expose the app externally without port-forwarding — was conceptually confusing initially.",
-        solution:
-          "I built a mental model by mapping the networking flow: Pod → Service → ClusterIP → kubectl port-forward → localhost. Visualizing each hop made the networking model click.",
-      },
-      {
-        title: "Image Pull Errors",
-        problem:
-          "Kubernetes couldn't pull the Docker image due to registry authentication and incorrect image tag references in the manifest.",
-        solution:
-          "Fixed by verifying the exact image name and tag format, ensuring the image was pushed successfully to Docker Hub, and confirming the Kubernetes imagePullPolicy was set correctly.",
-      },
-    ],
-
-    results: [
-      { value: "✓",       label: "Deployed on Kubernetes" },
-      { value: "6+",      label: "K8s Concepts Mastered" },
-      { value: "Minikube", label: "Local Cluster Platform" },
-      { value: "0→Pod",   label: "Code to Cluster Pipeline" },
-    ],
-
-    gallery: [
-      { label: "Dockerfile",          desc: "Multi-step Dockerfile packaging the Express app into a minimal production image." },
-      { label: "K8s Deployment",      desc: "Kubernetes Deployment manifest defining replica count, image, and container config." },
-      { label: "ClusterIP Service",   desc: "Service manifest exposing the Pod within the cluster via ClusterIP." },
-      { label: "kubectl Output",      desc: "Live kubectl get pods and kubectl describe outputs confirming healthy deployment." },
-      { label: "API Response",        desc: "Browser output showing the Notes API running successfully inside the Kubernetes cluster." },
-    ],
-
-    technicalHighlights: [
-      "Authored a production-grade Dockerfile with multi-stage awareness and minimal image footprint",
-      "Configured Kubernetes Deployment, Pod, and ClusterIP Service manifests from scratch in YAML",
-      "Deployed and managed the application lifecycle using kubectl on a Minikube local cluster",
-      "Debugged image pull errors and Pod scheduling failures using kubectl describe and logs",
-      "Mapped the full networking path from container port through ClusterIP Service to localhost via port-forward",
-    ],
-
-    learned: [
-      "Docker Images and Containers",
-      "Writing Dockerfiles",
-      "Kubernetes Pods and Deployments",
-      "ClusterIP Services and Networking",
-      "YAML manifest configuration",
-      "kubectl CLI commands",
-      "Container registry workflows",
-      "Infrastructure-as-Code thinking",
-    ],
-
-    lessonsLearned:
-      "I'd introduce persistent storage earlier using Kubernetes Volumes and PersistentVolumeClaims — the current deployment is stateless and loses data on Pod restart. I'd also explore Helm charts to manage manifest complexity at scale, and set up a proper CI/CD pipeline to automate image builds and deployments rather than running kubectl commands manually.",
-
-    nextSteps: [
-      "Add persistent storage with Kubernetes Volumes and PersistentVolumeClaims",
-      "Set up a CI/CD pipeline (GitHub Actions) to automate Docker builds and Kubernetes deployments",
-      "Deploy to a managed Kubernetes cluster on a cloud provider (GKE or EKS)",
-      "Add resource limits, liveness probes, and readiness probes to the Deployment manifest",
-      "Explore Helm charts to manage multi-environment Kubernetes configurations",
-    ],
-  },
-];
+  }, 
+] as ProjectDetail[]).slice(0, 2);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    PROJECTS LIST (for the project cards page)
@@ -496,9 +359,8 @@ const HOME_LABELS: Array<{ label: string; path: "/projects" | "/about" | "/conta
 ];
 
 const SOCIALS = [
-  { label: "in", path: "https://www.linkedin.com" },
-  { label: "◎",  path: "https://dribbble.com" },
-  { label: "⦿",  path: "https://www.instagram.com" },
+  { label: "in", path: "https://www.linkedin.com/in/sachinjangid1016/" },
+  { label: "GH", path: "https://github.com/imsachin001" },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -506,7 +368,7 @@ const SOCIALS = [
 ═══════════════════════════════════════════════════════════════════════════ */
 
 function getRoute(pathname: string): RouteKey {
-  const valid: RouteKey[] = ["/projects", "/about", "/contact", "/project1", "/project2", "/project3"];
+  const valid: RouteKey[] = ["/projects", "/about", "/contact", "/project1", "/project2"];
   if (valid.includes(pathname as RouteKey)) return pathname as RouteKey;
   return "/";
 }
@@ -556,7 +418,7 @@ function SocialRail() {
         </a>
       ))}
       <span className="rail-line" />
-      <span className="rail-year">© 2025</span>
+      <span className="rail-year">© {new Date().getFullYear()}</span>
     </aside>
   );
 }
@@ -586,11 +448,11 @@ function HomeView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
         transition={{ duration: 1.9, ease: [0.2, 0.9, 0.15, 1], delay: 0.55 }}
       >
         <div className="home-copy-block">
-          <p className="hero-name">LAUREN WALLER</p>
+          <p className="hero-name">SACHIN JANGID</p>
           <p className="hero-description">
-            Award-winning Product Designer working full-time at Detail Technologies — winner of Apple&apos;s iPad App of the Year 2025.
+            Computer Science undergraduate at IIIT Trichy building full-stack AI applications, backend systems, and scalable software — with a focus on problem solving, system design, and performance.
           </p>
-          <p className="hero-description hero-description--small">Framer Developer and Partner.</p>
+          <p className="hero-description hero-description--small">ICPC Regionalist 2025 · LeetCode Top 3% · 1300+ problems solved.</p>
         </div>
 
         <nav className="hero-nav" aria-label="Primary">
@@ -618,14 +480,17 @@ function ProjectsView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
       transition={{ duration: 0.8, ease: [0.2, 0.9, 0.15, 1] }}
     >
       <div className="section-copy">
+        <button type="button" className="back-link" onClick={() => onNavigate("/")}>
+          BACK HOME
+        </button>
         <span className="section-eyebrow">PROJECTS</span>
         <h2 className="projects-quote">
-          Every project started with a real problem, not just an idea. From AI-powered applications to cloud
-          deployments, these are the products I&apos;ve designed, built, and deployed from scratch.
+          Two projects built around AI, backend engineering, and performance.
         </h2>
         <p className="projects-subtext">
-          Each project showcases the complete development journey — from identifying a problem and designing the
-          architecture to implementing, deploying, and refining the final product.
+          These projects represent how my interests have evolved from building functional full-stack applications
+          to designing the systems behind them — asynchronous processing, background workers, caching, AI pipelines,
+          and database optimization.
         </p>
       </div>
 
@@ -689,28 +554,29 @@ function SimpleView({ title, body, onNavigate }: { title: string; body: string; 
 
 const STATS = [
   { value: "1300+",  label: "Problems Solved" },
-  { value: "Top 4%", label: "LeetCode Ranking" },
+  { value: "1992",   label: "LeetCode Rating" },
   { value: "ICPC",   label: "Regionalist 2025" },
-  { value: "3+",     label: "End-to-End Projects" },
+  { value: "2",      label: "Featured Projects" },
 ];
 
 const TECH_GROUPS = [
   { group: "Languages", items: ["C++", "Python", "JavaScript"] },
   { group: "Backend",   items: ["Node.js", "Express.js", "REST APIs"] },
-  { group: "Frontend",  items: ["React.js"] },
-  { group: "Databases", items: ["MongoDB", "MySQL"] },
+  { group: "Frontend",  items: ["React.js", "HTML/CSS"] },
+  { group: "Databases", items: ["MongoDB", "MySQL", "Redis"] },
   { group: "AI",        items: ["Gemini API", "LLM Integration"] },
-  { group: "DevOps",    items: ["Docker", "Kubernetes", "Git", "Vercel", "Render"] },
+  { group: "Distributed Systems", items: ["BullMQ", "Job Queues", "Background Workers", "Caching", "Asynchronous Processing"] },
+  { group: "DevOps",    items: ["Docker", "Git", "GitHub", "Vercel", "Render"] },
 ];
 
 const WHAT_I_BUILD = [
-  "AI-powered web applications",
-  "RESTful backend services",
-  "LLM integrations",
-  "Authentication systems",
-  "Cloud deployment pipelines",
-  "Containerized applications",
-  "Productivity tools",
+  "AI-powered backend systems",
+  "RESTful APIs",
+  "Asynchronous job pipelines",
+  "Background worker systems",
+  "Redis-backed applications",
+  "Performance-optimized databases",
+  "Full-stack web applications",
 ];
 
 const PHILOSOPHY_POINTS = [
@@ -809,9 +675,8 @@ function AboutView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
               complete systems — APIs, databases, auth, deployment, and increasingly, AI integration.
             </p>
             <p className="ab-body ab-body--gap">
-              Right now I&apos;m exploring system design to bridge the gap between competitive programming and
-              the architecture decisions that make production software actually work at scale. It&apos;s the part
-              of engineering I find most interesting, and the reason every new project feels like a step forward.
+              I&apos;m now focused on system design and backend architecture — understanding how queues, caching,
+              databases, and distributed components come together to make software reliable at scale.
             </p>
           </div>
         </motion.div>
@@ -821,9 +686,9 @@ function AboutView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
       <section className="ab-section ab-section--alt">
         <motion.div className="ab-section-inner" {...fadeUp()}>
           <span className="ab-label">What I Build</span>
-          <h2 className="ab-heading">Working at the intersection of backend and AI.</h2>
+          <h2 className="ab-heading">Building backend systems with AI at the core.</h2>
           <p className="ab-body ab-body--subhead">
-            Every project is built from scratch with an emphasis on maintainability, scalability, and practical usability.
+            I enjoy building full-stack applications where AI solves a practical problem, while the underlying system remains reliable, responsive, and maintainable.
           </p>
           <div className="ab-build-grid">
             {WHAT_I_BUILD.map((item, i) => (
@@ -958,7 +823,7 @@ function ContactView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
           HOME
         </button>
         <span className="ct-rail-line" />
-        <span className="ct-rail-year">© 2025</span>
+        <span className="ct-rail-year">© {new Date().getFullYear()}</span>
       </aside>
 
       {/* Main content */}
@@ -985,23 +850,10 @@ function ContactView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
 
           <div className="ct-links">
             <p className="ct-link-row">
-              <span className="ct-link-label">Email:</span>{" "}
-              <a
-                className="ct-link"
-                href="mailto:sachinjangid@example.com"
-              >
-                sachinjangid@example.com
-              </a>
-            </p>
-            <p className="ct-link-row">
               <span className="ct-link-label">On the Internet:</span>{" "}
-              <a className="ct-link" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a className="ct-link" href="https://www.linkedin.com/in/sachinjangid1016/" target="_blank" rel="noreferrer">LinkedIn</a>
               <span className="ct-slash"> / </span>
-              <a className="ct-link" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
-              <span className="ct-slash"> / </span>
-              <a className="ct-link" href="https://leetcode.com" target="_blank" rel="noreferrer">LeetCode</a>
-              <span className="ct-slash"> / </span>
-              <a className="ct-link" href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+              <a className="ct-link" href="https://github.com/imsachin001" target="_blank" rel="noreferrer">GitHub</a>
             </p>
           </div>
         </motion.div>
@@ -1353,7 +1205,7 @@ export default function App() {
     [route]
   );
 
-  const isProjectRoute = route === "/project1" || route === "/project2" || route === "/project3";
+  const isProjectRoute = route === "/project1" || route === "/project2";
 
   return (
     <main className="app-shell">

@@ -8,8 +8,6 @@ import { useEffect, useMemo, useState } from "react";
 type RouteKey =
   | "/"
   | "/projects"
-  | "/about"
-  | "/contact"
   | "/project1"
   | "/project2"
   | "/project3";
@@ -352,12 +350,6 @@ const PROJECT_DATA = ([
    PROJECTS LIST (for the project cards page)
 ═══════════════════════════════════════════════════════════════════════════ */
 
-const HOME_LABELS: Array<{ label: string; path: "/projects" | "/about" | "/contact" }> = [
-  { label: "PROJECTS", path: "/projects" },
-  { label: "ABOUT",    path: "/about" },
-  { label: "CONTACT",  path: "/contact" },
-];
-
 const SOCIALS = [
   { label: "in", path: "https://www.linkedin.com/in/sachinjangid1016/" },
   { label: "GH", path: "https://github.com/imsachin001" },
@@ -368,7 +360,7 @@ const SOCIALS = [
 ═══════════════════════════════════════════════════════════════════════════ */
 
 function getRoute(pathname: string): RouteKey {
-  const valid: RouteKey[] = ["/projects", "/about", "/contact", "/project1", "/project2"];
+  const valid: RouteKey[] = ["/projects", "/project1", "/project2"];
   if (valid.includes(pathname as RouteKey)) return pathname as RouteKey;
   return "/";
 }
@@ -424,65 +416,24 @@ function SocialRail() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   HOME VIEW
-═══════════════════════════════════════════════════════════════════════════ */
-
-function HomeView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
-  return (
-    <section className="home-layout">
-      <motion.div
-        className="intro-wipe"
-        aria-hidden="true"
-        initial={{ clipPath: "inset(0 0 0 0)", opacity: 1 }}
-        animate={{ clipPath: ["inset(0 0 0 0)", "inset(0 0 100% 0)"], opacity: [1, 1, 0] }}
-        transition={{ duration: 2.1, ease: [0.16, 1, 0.3, 1], times: [0, 0.78, 1] }}
-      >
-        <div className="intro-wipe-top" />
-        <div className="intro-wipe-bottom" />
-      </motion.div>
-
-      <motion.div
-        className="home-panel"
-        initial={{ opacity: 0, filter: "blur(16px)", y: 18, scale: 1.012 }}
-        animate={{ opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }}
-        transition={{ duration: 1.9, ease: [0.2, 0.9, 0.15, 1], delay: 0.55 }}
-      >
-        <div className="home-copy-block">
-          <p className="hero-name">SACHIN JANGID</p>
-          <p className="hero-description">
-            Computer Science undergraduate at IIIT Trichy building full-stack AI applications, backend systems, and scalable software — with a focus on problem solving, system design, and performance.
-          </p>
-          <p className="hero-description hero-description--small">ICPC Regionalist 2025 · LeetCode Top 3% · 1300+ problems solved.</p>
-        </div>
-
-        <nav className="hero-nav" aria-label="Primary">
-          {HOME_LABELS.map((item) => (
-            <button key={item.label} type="button" className="hero-nav-item" onClick={() => onNavigate(item.path)}>
-              {item.label}
-            </button>
-          ))}
-        </nav>
-      </motion.div>
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
    PROJECTS LIST VIEW
 ═══════════════════════════════════════════════════════════════════════════ */
 
-function ProjectsView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
+function ProjectsView({ onNavigate, embedded = false }: { onNavigate: (p: RouteKey) => void; embedded?: boolean }) {
   return (
     <motion.section
       className="section-layout section-layout--projects"
+      id={embedded ? "projects" : undefined}
       initial={{ opacity: 0, filter: "blur(12px)", y: 12 }}
       animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
       transition={{ duration: 0.8, ease: [0.2, 0.9, 0.15, 1] }}
     >
       <div className="section-copy">
-        <button type="button" className="back-link" onClick={() => onNavigate("/")}>
-          BACK HOME
-        </button>
+        {!embedded && (
+          <button type="button" className="back-link" onClick={() => onNavigate("/")}>
+            BACK HOME
+          </button>
+        )}
         <span className="section-eyebrow">PROJECTS</span>
         <h2 className="projects-quote">
           Two projects built around AI, backend engineering, and performance.
@@ -587,19 +538,22 @@ const PHILOSOPHY_POINTS = [
   "Continuously improving through shipping, breaking, and fixing",
 ];
 
-function AboutView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
+function AboutView({ onNavigate, embedded = false }: { onNavigate: (p: RouteKey) => void; embedded?: boolean }) {
   return (
     <motion.div
       className="ab-shell"
+      id={embedded ? "about" : undefined}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.55 }}
     >
-      <div className="pd-topbar">
-        <button className="pd-back" onClick={() => onNavigate("/")}>
-          ← Back Home
-        </button>
-      </div>
+      {!embedded && (
+        <div className="pd-topbar">
+          <button className="pd-back" onClick={() => onNavigate("/")}>
+            ← Back Home
+          </button>
+        </div>
+      )}
 
       {/* HERO */}
       <section className="ab-hero">
@@ -701,6 +655,9 @@ function AboutView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
         </motion.div>
       </section>
 
+      {/* PROJECTS */}
+      <ProjectsView onNavigate={onNavigate} embedded />
+
       {/* PHILOSOPHY */}
       <section className="ab-section">
         <motion.div className="ab-section-inner" {...fadeUp()}>
@@ -796,11 +753,13 @@ function AboutView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
         <div className="ab-quote-glow" aria-hidden="true" />
       </section>
 
-      <div className="pd-footer-nav">
-        <button className="pd-back pd-back--footer" onClick={() => onNavigate("/projects")}>
-          → View My Projects
-        </button>
-      </div>
+      {!embedded && (
+        <div className="pd-footer-nav">
+          <button className="pd-back pd-back--footer" onClick={() => onNavigate("/projects")}>
+            → View My Projects
+          </button>
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -809,22 +768,25 @@ function AboutView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
    CONTACT VIEW
 ═══════════════════════════════════════════════════════════════════════════ */
 
-function ContactView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
+function ContactView({ onNavigate, embedded = false }: { onNavigate: (p: RouteKey) => void; embedded?: boolean }) {
   return (
     <motion.div
       className="ct-shell"
+      id={embedded ? "contact" : undefined}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
     >
       {/* Left rail — HOME link */}
-      <aside className="ct-rail" aria-label="Navigation">
-        <button className="ct-rail-home" onClick={() => onNavigate("/")}>
-          HOME
-        </button>
-        <span className="ct-rail-line" />
-        <span className="ct-rail-year">© {new Date().getFullYear()}</span>
-      </aside>
+      {!embedded && (
+        <aside className="ct-rail" aria-label="Navigation">
+          <button className="ct-rail-home" onClick={() => onNavigate("/")}>
+            HOME
+          </button>
+          <span className="ct-rail-line" />
+          <span className="ct-rail-year">© {new Date().getFullYear()}</span>
+        </aside>
+      )}
 
       {/* Main content */}
       <main className="ct-content">
@@ -859,6 +821,15 @@ function ContactView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
         </motion.div>
       </main>
     </motion.div>
+  );
+}
+
+function PortfolioView({ onNavigate }: { onNavigate: (p: RouteKey) => void }) {
+  return (
+    <div className="portfolio-page">
+      <AboutView onNavigate={onNavigate} embedded />
+      <ContactView onNavigate={onNavigate} embedded />
+    </div>
   );
 }
 
@@ -1216,22 +1187,12 @@ export default function App() {
       <AnimatePresence mode="wait">
         {route === "/" ? (
           <motion.div key="home" className="page-frame" exit={{ opacity: 0, filter: "blur(8px)" }}>
-            <HomeView onNavigate={navigate} />
+            <PortfolioView onNavigate={navigate} />
           </motion.div>
         ) : route === "/projects" ? (
           <motion.div key="projects" className="page-frame" exit={{ opacity: 0, filter: "blur(8px)" }}>
             <ProjectsView onNavigate={navigate} />
           </motion.div>
-        ) : route === "/about" ? (
-          <motion.div key="about" className="page-frame" exit={{ opacity: 0, filter: "blur(8px)" }}>
-            <AboutView onNavigate={navigate} />
-          </motion.div>
-
-        ) : route === "/contact" ? (
-          <motion.div key="contact" className="page-frame" exit={{ opacity: 0, filter: "blur(8px)" }}>
-            <ContactView onNavigate={navigate} />
-          </motion.div>
-
         ) : isProjectRoute && projectData ? (
           <motion.div key={route} className="page-frame" exit={{ opacity: 0, filter: "blur(8px)" }}>
             <ProjectDetailView data={projectData} onNavigate={navigate} />

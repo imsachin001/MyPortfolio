@@ -2,9 +2,16 @@
 
 Personal portfolio for Sachin Jangid, a Computer Science undergraduate at IIIT Trichy building full-stack AI applications, backend systems, and scalable software with a focus on system design and performance.
 
-The portfolio presents two featured engineering case studies centered on asynchronous processing, background workers, caching, AI pipelines, and database optimization.
+The portfolio presents three featured engineering case studies centered on AI pipelines, semantic retrieval, asynchronous processing, caching, and database optimization.
 
 ## Featured Projects
+
+### Medical Knowledge RAG Chatbot
+
+A full-stack medical reference chatbot that processes Gale Encyclopedia of Medicine content into chunks, generates semantic embeddings with Hugging Face Sentence Transformers, and uses Pinecone retrieval to ground LLM answers. Includes Google OAuth 2.0 authentication, with the frontend and backend deployed separately.
+
+- [Live Demo](https://doctalkai.vercel.app/)
+- [GitHub Repository](https://github.com/imsachin001/MedicalAssistant)
 
 ### AI-Integrated Resume Analyzer
 

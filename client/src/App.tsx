@@ -60,6 +60,134 @@ type ProjectDetail = {
 ═══════════════════════════════════════════════════════════════════════════ */
 
 const PROJECT_DATA = ([
+  /* ── PROJECT 3: Medical Knowledge RAG Chatbot ─────────────────────────── */
+  {
+    route: "/project3",
+    eyebrow: "Case Study · Medical Knowledge RAG Chatbot",
+    titleLine1: "Medical Knowledge",
+    titleLine2: "RAG Chatbot",
+    heroSubtitle:
+      "A full-stack medical reference chatbot that uses Sentence Transformers embeddings and Pinecone semantic search to ground generated answers in retrieved knowledge.",
+    heroTags: ["React", "Node.js", "Express", "Sentence Transformers", "Pinecone", "RAG", "Google OAuth 2.0"],
+    githubUrl: "https://github.com/imsachin001/MedicalAssistant",
+    liveUrl: "https://doctalkai.vercel.app/",
+
+    cardEyebrow: "Medical Knowledge RAG Chatbot",
+    cardSummary:
+      "A full-stack medical reference chatbot that chunks Gale Encyclopedia content, retrieves relevant passages through Sentence Transformers embeddings and Pinecone, and supplies that context to an LLM for grounded answers.",
+    cardTags: ["React", "Sentence Transformers", "Pinecone", "RAG", "Google OAuth"],
+
+    idea:
+      "I built a conversational way to explore medical reference material, combining natural-language questions with retrieval from the Gale Encyclopedia of Medicine rather than relying on a language model alone.",
+
+    myRole:
+      "I implemented the React frontend, Node.js and Express backend, medical-document processing and chunking, Sentence Transformers embeddings, Pinecone indexing and retrieval, RAG answer generation, Google OAuth 2.0, and separate Vercel and Render deployments.",
+
+    overview:
+      "The application processes medical reference documents into searchable chunks, creates semantic embeddings, and indexes them in Pinecone. For each question, the RAG pipeline retrieves relevant passages and passes them to a language model as context for answer generation.",
+
+    problemHeading: "Answer questions using relevant medical reference context.",
+    problemBody:
+      "Medical reference documents are lengthy and are not directly suited to conversational lookup. The chatbot needs to prepare that content for semantic retrieval, find relevant passages for each question, and provide those passages as context during generation.",
+    problemPills: ["Long reference documents", "Semantic retrieval", "Context-grounded generation"],
+
+    solutionHeading: "A document-to-answer pipeline built around semantic search.",
+    solutionSteps: [
+      { step: "01", title: "Process Documents", desc: "Medical reference material from the Gale Encyclopedia of Medicine is processed and split into text chunks." },
+      { step: "02", title: "Embed & Index", desc: "Sentence Transformers generate semantic embeddings, which are stored and indexed in Pinecone." },
+      { step: "03", title: "Retrieve Context", desc: "A user's natural-language question is used to retrieve semantically relevant document chunks." },
+      { step: "04", title: "Generate Answer", desc: "The retrieved passages are supplied as context to the language model for response generation." },
+    ],
+
+    techStack: [
+      { name: "React", icon: "⚛", desc: "Frontend UI" },
+      { name: "Node.js", icon: "⬡", desc: "Runtime" },
+      { name: "Express", icon: "⚡", desc: "API Server" },
+      { name: "Sentence Transformers", icon: "✦", desc: "Semantic Embeddings" },
+      { name: "Pinecone", icon: "◈", desc: "Vector Database" },
+      { name: "RAG", icon: "↻", desc: "Retrieval & Generation" },
+      { name: "Google OAuth 2.0", icon: "G", desc: "Authentication" },
+      { name: "Vercel + Render", icon: "▲", desc: "Frontend & Backend Hosting" },
+    ],
+
+    archSteps: [
+      { label: "Gale Encyclopedia of Medicine", icon: "▤" },
+      { label: "Document Processing & Chunking", icon: "↻" },
+      { label: "Sentence Transformers", icon: "✦" },
+      { label: "Pinecone Vector Index", icon: "◈" },
+      { label: "User Question", icon: "?" },
+      { label: "Semantic Retrieval", icon: "⌕" },
+      { label: "Retrieved Context + LLM", icon: "✧" },
+      { label: "Generated Answer", icon: "✓" },
+    ],
+
+    features: [
+      "Medical Reference Knowledge Base",
+      "Document Processing and Text Chunking",
+      "Sentence Transformers Semantic Embeddings",
+      "Pinecone Vector Similarity Search",
+      "Context-Grounded RAG Answer Generation",
+      "Google OAuth 2.0 Authentication",
+      "Separate Frontend and Backend Deployments",
+    ],
+
+    challenges: [
+      {
+        title: "Preparing Reference Content",
+        problem:
+          "Medical reference material needs to be organized into useful units before it can support similarity-based retrieval.",
+        solution:
+          "The document-processing pipeline chunks Gale Encyclopedia content and generates Sentence Transformers embeddings for vector indexing.",
+      },
+      {
+        title: "Retrieving Relevant Context",
+        problem:
+          "A natural-language question needs to locate semantically relevant passages in the prepared knowledge source.",
+        solution:
+          "The chatbot uses Pinecone similarity search to retrieve relevant chunks and supplies them as context to the language model.",
+      },
+    ],
+
+    results: [
+      { value: "RAG", label: "Context-grounded answer generation" },
+      { value: "Semantic", label: "Embedding-based retrieval" },
+      { value: "Pinecone", label: "Indexed vector search" },
+      { value: "OAuth 2.0", label: "Google authentication" },
+    ],
+
+    gallery: [
+      { label: "Medical Knowledge Base", desc: "Reference content is processed and chunked before embedding and indexing." },
+      { label: "Semantic Retrieval", desc: "Natural-language questions retrieve relevant passages through Pinecone similarity search." },
+      { label: "Context-Grounded Answer", desc: "Retrieved document chunks are passed to the language model as generation context." },
+    ],
+
+    technicalHighlights: [
+      "Processes Gale Encyclopedia of Medicine material into text chunks prepared for retrieval",
+      "Uses Hugging Face Sentence Transformers to generate semantic embeddings",
+      "Stores and indexes embeddings in Pinecone for similarity-based search",
+      "Retrieves relevant passages and supplies them as context in the RAG generation pipeline",
+      "Integrates Google OAuth 2.0 and deploys the frontend and backend separately on Vercel and Render",
+    ],
+
+    learned: [
+      "Retrieval-Augmented Generation architecture",
+      "Document processing and text chunking",
+      "Semantic embeddings with Sentence Transformers",
+      "Vector indexing and similarity search with Pinecone",
+      "Google OAuth 2.0 integration",
+      "Separate frontend and backend deployment",
+    ],
+
+    lessonsLearned:
+      "This project brought together document preparation, semantic search, and language-model generation into one pipeline. It demonstrates how retrieved reference material can provide context for natural-language answers, with a vector database connecting user questions to relevant source content.",
+
+    nextSteps: [
+      "Evaluate retrieval relevance across a representative set of medical questions",
+      "Explore displaying the retrieved reference passages alongside generated answers",
+      "Add monitoring for retrieval quality and response behavior",
+    ],
+  },
+
   /* ── PROJECT 1: AI Resume Analyzer ───────────────────────────────────── */
   {
     route: "/project1",
@@ -344,7 +472,7 @@ const PROJECT_DATA = ([
       "Improve AI scheduler with user feedback loop — learning personal work patterns over time",
     ],
   }, 
-] as ProjectDetail[]).slice(0, 2);
+] as ProjectDetail[]);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    PROJECTS LIST (for the project cards page)
@@ -360,7 +488,7 @@ const SOCIALS = [
 ═══════════════════════════════════════════════════════════════════════════ */
 
 function getRoute(pathname: string): RouteKey {
-  const valid: RouteKey[] = ["/projects", "/project1", "/project2"];
+  const valid: RouteKey[] = ["/projects", "/project1", "/project2", "/project3"];
   if (valid.includes(pathname as RouteKey)) return pathname as RouteKey;
   return "/";
 }
@@ -436,7 +564,7 @@ function ProjectsView({ onNavigate, embedded = false }: { onNavigate: (p: RouteK
         )}
         <span className="section-eyebrow">PROJECTS</span>
         <h2 className="projects-quote">
-          Two projects built around AI, backend engineering, and performance.
+          Projects built around AI, backend engineering, and performance.
         </h2>
         <p className="projects-subtext">
           These projects represent how my interests have evolved from building functional full-stack applications
@@ -1176,7 +1304,7 @@ export default function App() {
     [route]
   );
 
-  const isProjectRoute = route === "/project1" || route === "/project2";
+  const isProjectRoute = route === "/project1" || route === "/project2" || route === "/project3";
 
   return (
     <main className="app-shell">

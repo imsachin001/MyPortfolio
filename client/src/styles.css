@@ -228,6 +228,7 @@ a {
   background: #ece7c1;
   color: #171614;
   align-content: start;
+  grid-template-columns: minmax(0, 1fr);
   padding-top: 8vh;
 }
 
